@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dev English Drill
 
-## Getting Started
+실제 개발 업무 세션을 기반으로 영어 표현을 연습하는 웹 앱입니다.
 
-First, run the development server:
+## 기능
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Browse (`/`)
+날짜별 Q&A 리스트를 한국어/영어 쌍으로 확인합니다.
+
+### Quiz (`/quiz`)
+한국어 질문 또는 답변을 보고 영어로 직접 타이핑한 뒤 정답과 비교합니다.
+- 매 세션마다 문제 순서 셔플
+- Question / Answer 탭으로 질문 연습 / 답변 연습 분리
+- 진행률 표시
+
+## 데이터 구조
+
+`data/` 폴더에 날짜별 JSON 파일을 추가합니다.
+
+```
+data/
+└── 2026-03-17-global-order.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+JSON 형식:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```json
+{
+  "date": "2026-03-17",
+  "repo": "global-order",
+  "source_files": ["30bd0af5.jsonl"],
+  "pairs": [
+    {
+      "id": "1",
+      "ko_question": "한국어 질문",
+      "en_question": "English question",
+      "ko_answer": "한국어 답변",
+      "en_answer": "English answer"
+    }
+  ]
+}
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 데이터 추가 방법
 
-## Learn More
+[claude-personal-skills](https://github.com/jh22j9/claude-personal-skills)의 `session-to-english` 스킬을 실행하면 JSON 파일이 자동 생성됩니다.
 
-To learn more about Next.js, take a look at the following resources:
+```
+session-to-english global-order 2026-03-17
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+생성된 JSON 파일을 이 레포의 `data/` 폴더에 추가하고 push하면 Vercel이 자동 배포합니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 로컬 실행
 
-## Deploy on Vercel
+```bash
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`http://localhost:3000`에서 확인합니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 배포
+
+Vercel에 연결된 레포로, `main` 브랜치에 push 시 자동 배포됩니다.
