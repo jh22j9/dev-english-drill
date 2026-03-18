@@ -1,21 +1,81 @@
 {
   "date": "2026-03-17",
   "repo": "global-order",
-  "source_files": ["30bd0af5.jsonl", "88b73295.jsonl", "3cb0eab2.jsonl"],
+  "source_files": [
+    "69559bb0-02bb-46cc-b7dd-e4724428b44f.jsonl",
+    "70dbee80-e713-45b4-8268-b59f615372e2.jsonl",
+    "88b73295-d9ae-410f-9fa0-c988dc272508.jsonl"
+  ],
   "pairs": [
     {
       "id": "1",
-      "ko_question": "트러블슈팅 문서를 기반으로 Confluence 위키 페이지를 작성해주세요.",
-      "en_question": "Can you create a Confluence page based on this troubleshooting document?",
-      "ko_answer": "먼저 트러블슈팅 문서를 읽고, 적절한 포맷과 구조로 Confluence 페이지를 생성하겠습니다.",
-      "en_answer": "I'll read the troubleshooting document first, then create a Confluence page with proper formatting and structure."
+      "ko_question": "PromoCodePopup의 'No promo code found.' 텍스트는 어떤 커밋에서 추가된 건가요?",
+      "en_question": "Which commit introduced the 'No promo code found.' text in the PromoCodePopup?",
+      "ko_answer": "`ee3410c37` 커밋에서 추가됐습니다. 2026-03-09에 'feat(cart): PromoCodePopup available 섹션 empty 상태 추가' 메시지로 커밋되었으며, 사용 가능한 프로모 코드가 없을 때 빈 상태를 노출하도록 조건 분기를 추가할 때 함께 작성된 텍스트입니다.",
+      "en_answer": "It was added in commit `ee3410c37` on 2026-03-09, with the message 'feat(cart): add empty state to PromoCodePopup available section.' The text was written as part of a conditional branch to show an empty state when no promo codes are available."
     },
     {
       "id": "2",
-      "ko_question": "이 컴포넌트에서 상태 관리를 어떻게 개선할 수 있을까요?",
-      "en_question": "How can we improve state management in this component?",
-      "ko_answer": "복잡한 상태 로직에는 useReducer 사용을 고려하거나, 여러 컴포넌트가 접근해야 한다면 상태를 상위로 올리는 방법이 있습니다.",
-      "en_answer": "Consider using useReducer for complex state logic, or lifting state up if multiple components need access."
+      "ko_question": "기존 코드베이스에 'No promo code found.'와 유사한 번역 키가 있었나요?",
+      "en_question": "Were there any existing translation keys similar to 'No promo code found.' in the codebase?",
+      "ko_answer": "동일하거나 유사한 번역 키는 없습니다. 'empty' 관련 키도 없고, `cart.promo.*` 네임스페이스에 추가된 키들도 모두 다른 용도입니다. 해당 텍스트는 번역 키 없이 하드코딩으로 남겨진 상태입니다.",
+      "en_answer": "There are no identical or similar translation keys. There are no 'empty'-related keys, and all keys in the `cart.promo.*` namespace serve different purposes. The text was left as a hardcoded string without a translation key."
+    },
+    {
+      "id": "3",
+      "ko_question": "unavailable 영역에도 쿠폰이 없을 때 PromoCodePopup__empty 상태가 노출되어야 합니다.",
+      "en_question": "The PromoCodePopup__empty state should also appear in the unavailable section when there are no coupons.",
+      "ko_answer": "구조를 파악했습니다. unavailable 섹션 내부의 `coupon-list` 뒤에 empty 상태를 추가하면 됩니다. available 섹션과 동일한 패턴으로 조건 분기를 추가하겠습니다.",
+      "en_answer": "Understood. I'll add the empty state after the `coupon-list` inside the unavailable section, following the same conditional pattern used in the available section."
+    },
+    {
+      "id": "4",
+      "ko_question": "HTML 파일만 수정했을 때 JS 캐시 갱신이 필요한가요?",
+      "en_question": "Do I need to update the JS cache version when only an HTML file was changed?",
+      "ko_answer": "이번 변경은 `cart_v2.html`만 수정했고 JS 파일은 건드리지 않았으므로 캐시 갱신이 불필요합니다. `CART_JS_SERIAL`은 JS 파일 변경 시에만 필요합니다.",
+      "en_answer": "No, cache update is not needed. Since only `cart_v2.html` was modified and no JS files were touched, `CART_JS_SERIAL` does not need to be updated — it's only required when JS files change."
+    },
+    {
+      "id": "5",
+      "ko_question": "코드 리뷰 내용을 보니 팝업에서 선택된 프로모코드를 적용할 때 `Mileage.getAddMileage()`가 DOM input을 직접 읽어서 빈 값이 API로 전달되는 버그가 있습니다. 확인해주세요.",
+      "en_question": "A code review flagged that when applying a promo code selected from the popup, `Mileage.getAddMileage()` reads from the DOM input directly, causing an empty value to be passed to the mileage API. Can you confirm this?",
+      "ko_answer": "리뷰 내용이 맞습니다. `cart.js:1341`에서 `const promoCode = $(\"input[name='promoCode']\").val() ?? '';`로 DOM을 직접 읽어 팝업 리스트 선택 흐름에서 빈 코드가 전달됩니다. `orderView.appliedPromotionCode`를 사용하도록 수정이 필요합니다.",
+      "en_answer": "The review is correct. At `cart.js:1341`, the code reads `$('input[name=\"promoCode\"]').val()` directly from the DOM, causing an empty string to be passed when a code is selected from the popup list. It needs to read from `orderView.appliedPromotionCode` instead."
+    },
+    {
+      "id": "6",
+      "ko_question": "이 마일리지 계산 버그가 master 브랜치에도 있는 문제인가요?",
+      "en_question": "Is this mileage calculation bug also present in the master branch?",
+      "ko_answer": "master에는 이 버그가 없습니다. master의 `applyPromoCode`는 항상 input 직접 읽기 방식만 존재하고, `selectedPromoCodeSerial` 같은 리스트 선택형 개념 자체가 없습니다. 이번 PR에서 팝업 리스트 선택 진입점이 새로 추가되면서 발생한 버그입니다.",
+      "en_answer": "No, this bug does not exist in master. Master's `applyPromoCode` only has a direct input-reading flow, with no concept of list-based selection like `selectedPromoCodeSerial`. This bug was introduced in the current PR when the popup list selection entry point was added."
+    },
+    {
+      "id": "7",
+      "ko_question": "이 수정에 리스크가 없는지 검토해주세요.",
+      "en_question": "Please review whether this fix introduces any risks.",
+      "ko_answer": "안전합니다. `appliedPromotionCode`의 생명주기가 완전하게 관리되고 있습니다. 적용 성공 시 세팅되고, 해제 시 빈 문자열로 초기화되며, 팝업 닫기(취소) 시에는 유지됩니다. 엣지 케이스도 모두 처리됩니다.",
+      "en_answer": "It's safe. The lifecycle of `appliedPromotionCode` is fully managed: it is set on successful application, cleared to an empty string on reset, and preserved when the popup is closed without canceling. All edge cases are handled."
+    },
+    {
+      "id": "8",
+      "ko_question": "프로모 할인 금액 계산 방식 수정 전에 미리 확인해야 할 사항은 무엇인가요?",
+      "en_question": "What should I verify before changing the promo discount amount calculation logic?",
+      "ko_answer": "초기 로드 시 `cartItem.promoDiscountAmount` 값 보장 여부를 먼저 확인해야 합니다. 서버에서 `CartItemApiPresenter`가 해당 값을 포함해 렌더링하는지, 그리고 Vue 반응성 체계에서 업데이트가 올바르게 트리거되는지를 점검해야 합니다.",
+      "en_answer": "First, verify that `cartItem.promoDiscountAmount` is guaranteed on initial load — specifically, whether `CartItemApiPresenter` includes it in the server-rendered response. Also confirm that Vue's reactivity system properly triggers recomputation when the value updates."
+    },
+    {
+      "id": "9",
+      "ko_question": "이번 수정 사항이 이 브랜치에서 새로 발생한 버그인가요, 아니면 기존 master 버그도 포함되어 있나요?",
+      "en_question": "Are these bugs newly introduced in this branch, or do they include pre-existing bugs from master?",
+      "ko_answer": "기존 버그가 섞여 있습니다. `overseasPromoDiscountAmount` / `localPromoDiscountAmount`의 비율 분배 코드는 master에 이미 존재했던 버그이고, `*DeliveryQualifyMessage`의 프로모 미반영 문제도 master 기존 버그입니다. 이번 PR 작업은 해당 버그들을 함께 노출시켰습니다.",
+      "en_answer": "There's a mix of both. The ratio-based distribution logic for `overseasPromoDiscountAmount` / `localPromoDiscountAmount` is a pre-existing bug in master, and so is the `*DeliveryQualifyMessage` not reflecting promo discounts. This PR's changes exposed those bugs."
+    },
+    {
+      "id": "10",
+      "ko_question": "이미 QA를 통과한 상태인데, 기획 검토 없이 이 수정 사항을 추가해도 될까요?",
+      "en_question": "QA has already passed — is it okay to add this fix without a business review?",
+      "ko_answer": "기획/QA 확인 후 반영을 권장합니다. QA는 단일 그룹 케이스만 검증했을 가능성이 높고, 두 그룹이 동시에 있고 프로모가 한쪽에만 적용되는 시나리오는 테스트 범위에 없었을 수 있습니다. 또한 무료배송 안내 문구 기준이 달라지므로 기획 의도 확인이 필요합니다.",
+      "en_answer": "I'd recommend getting business and QA sign-off first. QA likely only validated single-group scenarios, and the case where two groups exist with promo applied to only one may not have been covered. The change also alters the free shipping eligibility message, which requires confirming the intended behavior with the product team."
     }
   ]
 }
